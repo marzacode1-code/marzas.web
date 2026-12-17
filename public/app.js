@@ -94,6 +94,8 @@
   const enlaces = $$('.indicador a');
   const guia = $('.guia');
   const cab = $('.cabecera');
+  const donde = $('#donde');
+  let nivelActual = -1;
   let tonoActual = -1;
   const num = $('#serv-num');
   const servicios = $$('.servicio');
@@ -107,6 +109,10 @@
     tops.forEach((t, j) => { if (t <= ojo) i = j; });
     if (y + innerHeight >= document.documentElement.scrollHeight - 4) i = niveles.length - 1;
     enlaces.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
+    if (donde && i !== nivelActual) {
+      nivelActual = i;
+      donde.textContent = `${enlaces[i].querySelector('.num').textContent} · ${enlaces[i].querySelector('.nom').textContent}`;
+    }
     /* la cabecera toma el color del nivel que tiene debajo */
     let k = 0;
     tops.forEach((t, j) => { if (t <= y + 34) k = j; });

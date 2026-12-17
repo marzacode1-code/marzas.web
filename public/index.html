@@ -97,6 +97,8 @@ p{margin:0}
 .marca svg{width:30px;height:30px}
 .marca b{font-family:var(--display);font-size:19px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1}
 .marca small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-top:3px}
+.donde{display:none;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+@media (min-width:768px) and (max-width:1359px){.donde{display:block}}
 .cabecera .btn{min-height:44px;padding:10px 20px;font-size:16px;gap:0}
 
 /* --- indicador de niveles --- */
@@ -188,6 +190,8 @@ p{margin:0}
 .ancho .anio{display:block;font-family:var(--display);font-weight:800;font-size:24svh;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--t) 36%,transparent);margin-right:0;align-self:flex-start;margin-top:12svh;user-select:none}
 .ancho .fin-pista{width:min(24vw,40svh)}
 .desliza{display:none}
+.ayuda-pista{display:none}
+.ancho .ayuda-pista{display:block;position:absolute;bottom:26px;left:calc(var(--carril-izq) + var(--lado));font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0}
 @media (max-width:1023px){
   .desliza{display:block;margin:0 0 14px 20px;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
   .pista{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--carril-der) 12px 20px;scroll-padding-inline:20px;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -363,6 +367,7 @@ footer li a:hover{color:var(--papel)}
     <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="6" fill="currentColor"/></svg>
     <span><b>Marzas Labs</b><small>Digital Solutions</small></span>
   </a>
+  <span class="donde" id="donde" aria-hidden="true">00 · Inicio</span>
   <a class="btn btn-accion" href="https://wa.me/573126865163?text=Hola%20Marzas%20Labs%2C%20quiero%20cotizar%20un%20proyecto." target="_blank" rel="noopener">Cotizar<span class="largo">&nbsp;por WhatsApp</span></a>
 </header>
 
@@ -419,7 +424,8 @@ footer li a:hover{color:var(--papel)}
   </div>
   <div class="viaje" id="viaje">
     <div class="viaje-pantalla">
-      <p class="desliza suave" aria-hidden="true">Desliza · 2013 → 2017</p>
+      <p class="desliza suave">Desliza · toca + para ver un hallazgo</p>
+      <p class="ayuda-pista suave">2013 → 2017 · toca + en las fotos para ver un hallazgo</p>
       <div class="pista" id="pista">
         <span class="anio" aria-hidden="true">2013</span>
         <article class="hallazgo" data-t="l">
