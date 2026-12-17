@@ -1,0 +1,11 @@
+{
+  "name": "marzas-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marzas Labs — sitio estático",
+  "scripts": {
+    "dev": "npx --yes serve public -l 3000",
+    "deploy": "vercel",
+    "deploy:prod": "vercel --prod"
+  }
+}
