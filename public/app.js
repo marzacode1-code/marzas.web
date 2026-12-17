@@ -1,0 +1,226 @@
+/* Marzas Labs — "Del laboratorio a producción"
+   Todo lo que no es movimiento funciona sin GSAP; las escenas solo se montan
+   con movimiento permitido. */
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const raiz = document.documentElement;
+  let refrescar = () => {};
+
+  /* Meta Pixel: evento Lead en clics de WhatsApp */
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]') && typeof fbq === 'function') fbq('track', 'Lead');
+  });
+
+  /* Hallazgos */
+  $$('.pista-btn').forEach((b) => b.addEventListener('click', () => {
+    const abrir = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(abrir));
+    document.getElementById(b.getAttribute('aria-controls')).classList.toggle('abierto', abrir);
+  }));
+
+  /* Filtros del archivo */
+  const fichas = $$('.ficha');
+  const filtros = $$('.filtros button');
+  filtros.forEach((b) => b.addEventListener('click', () => {
+    filtros.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.f;
+    fichas.forEach((li) => { li.hidden = f !== 'all' && !li.dataset.cat.split(' ').includes(f); });
+    refrescar();
+  }));
+  $$('.ficha details').forEach((d) => d.addEventListener('toggle', () => refrescar()));
+
+  /* Visor de videos y fotos */
+  const visor = $('#visor');
+  const marco = $('#visor-marco');
+  const mini = $('#visor-mini');
+  const titulo = $('#visor-t');
+  const urlVideo = (v) => {
+    const [k, id] = v.split(':');
+    return k === 'vm'
+      ? `https://player.vimeo.com/video/${id}?autoplay=1&title=0&byline=0&portrait=0`
+      : `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-video], [data-gallery]');
+    if (!a || !visor || typeof visor.showModal !== 'function') return;
+    e.preventDefault();
+    marco.replaceChildren();
+    mini.replaceChildren();
+    const nombre = a.dataset.title || '';
+    if (a.dataset.video) {
+      marco.className = 'visor-marco video';
+      const f = document.createElement('iframe');
+      f.src = urlVideo(a.dataset.video);
+      f.title = nombre;
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      marco.append(f);
+    } else {
+      const fotos = a.dataset.gallery.split('|').filter(Boolean);
+      marco.className = 'visor-marco';
+      const grande = new Image();
+      grande.src = fotos[0];
+      grande.alt = nombre;
+      marco.append(grande);
+      if (fotos.length > 1) fotos.forEach((src, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', `Foto ${i + 1} de ${fotos.length}`);
+        if (!i) b.setAttribute('aria-current', 'true');
+        const t = new Image();
+        t.src = src;
+        t.alt = '';
+        b.append(t);
+        b.addEventListener('click', () => {
+          grande.src = src;
+          [...mini.children].forEach((c) => c.removeAttribute('aria-current'));
+          b.setAttribute('aria-current', 'true');
+        });
+        mini.append(b);
+      });
+    }
+    titulo.textContent = nombre;
+    visor.showModal();
+  });
+  if (visor) {
+    $('#visor-cerrar').addEventListener('click', () => visor.close());
+    visor.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
+    visor.addEventListener('close', () => { marco.replaceChildren(); mini.replaceChildren(); });
+  }
+
+  /* Indicador de niveles y guía: avanza por nivel, no por píxel */
+  const niveles = $$('main > section.nivel');
+  const enlaces = $$('.indicador a');
+  const guia = $('.guia');
+  const num = $('#serv-num');
+  const servicios = $$('.servicio');
+  let pendiente = false;
+  const marcar = () => {
+    pendiente = false;
+    const y = scrollY;
+    const ojo = y + 2;
+    const tops = niveles.map((s) => s.getBoundingClientRect().top + y);
+    let i = 0;
+    tops.forEach((t, j) => { if (t <= ojo) i = j; });
+    if (y + innerHeight >= document.documentElement.scrollHeight - 4) i = niveles.length - 1;
+    enlaces.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
+    const f = i < niveles.length - 1 ? Math.min(1, Math.max(0, (ojo - tops[i]) / (tops[i + 1] - tops[i]))) : 0;
+    const paso = enlaces[1].getBoundingClientRect().top - enlaces[0].getBoundingClientRect().top;
+    guia.style.transform = `translateY(${(i + f) * paso}px)`;
+    /* número de servicio que acompaña la lista */
+    if (num) {
+      const banda = innerHeight * 0.45;
+      const activo = servicios.find((li) => { const b = li.getBoundingClientRect(); return b.top <= banda && b.bottom > banda; });
+      if (activo && num.textContent !== activo.dataset.n) num.textContent = activo.dataset.n;
+    }
+  };
+  const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(marcar); } };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', pedir);
+  marcar();
+
+  /* ---------- Movimiento ---------- */
+  if (!window.gsap || !window.ScrollTrigger) { raiz.classList.remove('anim', 'ancho'); return; }
+  gsap.registerPlugin(ScrollTrigger);
+  let t;
+  refrescar = () => { clearTimeout(t); t = setTimeout(() => { ScrollTrigger.refresh(); marcar(); }, 120); };
+
+  const mm = gsap.matchMedia();
+  mm.add({ mueve: '(prefers-reduced-motion: no-preference)', ancho: '(min-width: 768px)' }, (ctx) => {
+    const { mueve, ancho } = ctx.conditions;
+    if (!mueve) { raiz.classList.remove('anim', 'ancho'); return; }
+    raiz.classList.add('anim');
+    raiz.classList.toggle('ancho', ancho);
+    const vh = () => innerHeight / 100;
+    const limpiar = [];
+
+    /* 00 · fotos del archivo a distintas velocidades (en celular quedan quietas: no tapan los botones) */
+    if (ancho) $$('#top [data-vel]').forEach((el) => gsap.to(el, {
+      y: () => -el.dataset.vel * vh(), ease: 'none',
+      scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: 0.4, invalidateOnRefresh: true },
+    }));
+    gsap.to('#top .portada', {
+      y: () => 14 * vh(), ease: 'none',
+      scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: 0.4, invalidateOnRefresh: true },
+    });
+
+    /* 01 · recorrido de lado (solo pantallas anchas; en celular se apila) */
+    if (ancho) {
+      const sec = $('#viaje');
+      const pista = $('#pista');
+      const largo = () => pista.scrollWidth - innerWidth;
+      const medir = () => { sec.style.height = `${largo() + innerHeight}px`; };
+      medir();
+      ScrollTrigger.addEventListener('refreshInit', medir);
+      const viaje = gsap.to(pista, {
+        x: () => -largo(), ease: 'none',
+        scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.4, invalidateOnRefresh: true },
+      });
+      $$('.hallazgo .foto img', pista).forEach((img) => gsap.fromTo(img, { xPercent: -6 }, {
+        xPercent: 6, ease: 'none',
+        scrollTrigger: { trigger: img.closest('.hallazgo'), containerAnimation: viaje, start: 'left right', end: 'right left', scrub: true },
+      }));
+      $$('.anio', pista).forEach((a) => gsap.fromTo(a, { x: 160 }, {
+        x: -40, ease: 'none',
+        scrollTrigger: { trigger: a, containerAnimation: viaje, start: 'left right', end: 'right left', scrub: true },
+      }));
+      limpiar.push(() => { ScrollTrigger.removeEventListener('refreshInit', medir); sec.style.height = ''; });
+    }
+
+    /* 02 · el salto: el negro tapa el papel y la frase sube desde la máscara */
+    gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '#salto', start: 'top 70%', end: 'bottom bottom', scrub: 0.4 },
+    })
+      .fromTo('#salto .capa', { clipPath: 'circle(0% at 50% 55%)' }, { clipPath: 'circle(78% at 50% 55%)', duration: 0.32 }, 0)
+      .fromTo('#salto .linea > span', { yPercent: 115 }, { yPercent: 0, duration: 0.14, stagger: 0.08 }, 0.24)
+      .fromTo('#salto .pie', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.08 }, 0.62)
+      .to({}, { duration: 0.25 }, 0.75);
+
+    /* 03 · cada sitio crece desde un cuadro */
+    $$('.obra .marco').forEach((m) => {
+      gsap.fromTo(m, { clipPath: 'inset(9% 9% 9% 9% round 24px)' }, {
+        clipPath: 'inset(0% 0% 0% 0% round 8px)', ease: 'none',
+        scrollTrigger: { trigger: m, start: 'top 92%', end: 'top 40%', scrub: 0.4 },
+      });
+      const img = m.querySelector('img');
+      if (img) gsap.fromTo(img, { yPercent: -6 }, {
+        yPercent: 6, ease: 'none',
+        scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom top', scrub: true },
+      });
+    });
+
+    /* 05 · la barra recorre las cinco fases */
+    const caja = $('#fases');
+    const fases = $$('.fase', caja);
+    const eje = ancho ? 'scaleX' : 'scaleY';
+    const encender = (p) => fases.forEach((f, i) => f.classList.toggle('on', p >= i / fases.length));
+    gsap.fromTo('#fases .barra', { [eje]: 0 }, {
+      [eje]: 1, ease: 'none',
+      scrollTrigger: {
+        trigger: caja, start: 'top 75%', end: 'bottom 55%', scrub: 0.4,
+        onUpdate: (s) => encender(s.progress), onRefresh: (s) => encender(s.progress),
+      },
+    });
+    limpiar.push(() => fases.forEach((f) => f.classList.remove('on')));
+
+    /* 06 · fotos que llegan alrededor del título final */
+    if (ancho) $$('#contact [data-vel]').forEach((el) => gsap.fromTo(el, { y: () => el.dataset.vel * vh() }, {
+      y: 0, ease: 'none',
+      scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'center center', scrub: 0.4, invalidateOnRefresh: true },
+    }));
+
+    /* Entradas de texto: una vez */
+    $$('.entra').forEach((el) => gsap.to(el, {
+      autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+    }));
+
+    ScrollTrigger.refresh();
+    return () => { limpiar.forEach((fn) => fn()); raiz.classList.remove('anim', 'ancho'); };
+  });
+
+  if (document.fonts) document.fonts.ready.then(refrescar);
+  addEventListener('load', refrescar);
+})();
