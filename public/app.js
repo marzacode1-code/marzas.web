@@ -184,7 +184,16 @@
         x: -40, ease: 'none',
         scrollTrigger: { trigger: a, containerAnimation: viaje, start: 'left right', end: 'right left', scrub: true },
       }));
-      limpiar.push(() => { ScrollTrigger.removeEventListener('refreshInit', medir); sec.style.height = ''; });
+      /* con teclado: llevar a la vista la tarjeta que recibe el foco */
+      const alFoco = (e) => {
+        const item = e.target.closest('#pista > *');
+        const st = viaje.scrollTrigger;
+        if (!item || !st) return;
+        const p = Math.min(1, Math.max(0, (item.offsetLeft - innerWidth * 0.3) / largo()));
+        scrollTo({ top: st.start + p * (st.end - st.start), behavior: 'instant' });
+      };
+      pista.addEventListener('focusin', alFoco);
+      limpiar.push(() => { ScrollTrigger.removeEventListener('refreshInit', medir); pista.removeEventListener('focusin', alFoco); sec.style.height = ''; });
     }
 
     /* 02 · el salto: el negro tapa el papel y la frase sube desde la máscara */
