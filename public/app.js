@@ -93,6 +93,8 @@
   const niveles = $$('main > section.nivel');
   const enlaces = $$('.indicador a');
   const guia = $('.guia');
+  const cab = $('.cabecera');
+  let tonoActual = -1;
   const num = $('#serv-num');
   const servicios = $$('.servicio');
   let pendiente = false;
@@ -105,6 +107,17 @@
     tops.forEach((t, j) => { if (t <= ojo) i = j; });
     if (y + innerHeight >= document.documentElement.scrollHeight - 4) i = niveles.length - 1;
     enlaces.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
+    /* la cabecera toma el color del nivel que tiene debajo */
+    let k = 0;
+    tops.forEach((t, j) => { if (t <= y + 34) k = j; });
+    if (k !== tonoActual) {
+      tonoActual = k;
+      const sec = niveles[k];
+      const cs = getComputedStyle(sec);
+      const oscuro = sec.id === 'salto';
+      cab.style.setProperty('--hf', oscuro ? '#0B0B0D' : cs.getPropertyValue('--f').trim());
+      cab.style.setProperty('--ht', oscuro ? '#F3F1EC' : cs.getPropertyValue('--t').trim());
+    }
     const f = i < niveles.length - 1 ? Math.min(1, Math.max(0, (ojo - tops[i]) / (tops[i + 1] - tops[i]))) : 0;
     const paso = enlaces[1].getBoundingClientRect().top - enlaces[0].getBoundingClientRect().top;
     guia.style.transform = `translateY(${(i + f) * paso}px)`;

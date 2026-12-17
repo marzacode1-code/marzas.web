@@ -40,6 +40,7 @@ src="https://www.facebook.com/tr?id=1580952383336169&ev=PageView&noscript=1"
 <meta name="twitter:title" content="Marzas Labs — Digital Solutions">
 <meta name="twitter:description" content="Construimos el software que impulsa tu negocio: CRMs, páginas web, apps, bots y automatizaciones a la medida.">
 <meta name="twitter:image" content="https://marzaslab.com/assets/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -91,9 +92,8 @@ p{margin:0}
 .flecha{width:18px;height:18px;flex:none}
 
 /* --- cabecera --- */
-.cabecera{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px var(--carril-der) 14px clamp(20px,3vw,40px);pointer-events:none}
-.cabecera>*{pointer-events:auto}
-.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;mix-blend-mode:difference}
+.cabecera{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px;padding:0 var(--carril-der) 0 clamp(20px,3vw,40px);background:color-mix(in srgb,var(--hf,var(--papel)) 88%,transparent);color:var(--ht,var(--negro));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid color-mix(in srgb,currentColor 10%,transparent);transition:background-color .35s,color .35s}
+.marca{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;color:inherit}
 .marca svg{width:30px;height:30px}
 .marca b{font-family:var(--display);font-size:19px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1}
 .marca small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;margin-top:3px}
@@ -111,9 +111,9 @@ p{margin:0}
 .guia svg{width:14px;height:14px;display:block}
 @media (min-width:1360px){
   .indicador a[aria-current] .nom{opacity:1;transform:none}
-  :root{--carril-izq:max(64px,calc(200px - (100vw - 1240px)/2))}
+  :root{--carril-izq:max(64px,calc(200px - var(--lado)))}
 }
-@media (min-width:768px) and (max-width:1359px){:root{--carril-izq:max(clamp(20px,5vw,64px),calc(104px - (100vw - 1240px)/2))}}
+@media (min-width:768px) and (max-width:1359px){:root{--carril-izq:max(clamp(20px,5vw,64px),calc(104px - var(--lado)))}}
 @media (max-width:767px){
   :root{--carril-der:50px}
   .indicador{left:auto;right:4px}
@@ -151,9 +151,9 @@ p{margin:0}
 
 /* --- 01 archivo --- */
 #lab{padding:clamp(90px,14svh,150px) 0 0}
-.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin:48px 0 0;padding:0;list-style:none;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px 32px;margin:48px 0 0;padding:0;list-style:none;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
 .datos li{padding:18px 0 0}
-.datos b{display:block;font-family:var(--display);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-.02em;line-height:1}
+.datos b{display:block;white-space:nowrap;font-family:var(--display);font-size:clamp(1.8rem,2.6vw,2.4rem);font-weight:800;letter-spacing:-.02em;line-height:1}
 .datos span{display:block;margin-top:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase}
 .viaje{margin-top:clamp(56px,9svh,96px)}
 .pista{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:40px 28px;max-width:1240px;margin:0 auto;padding:0 var(--carril-der) 0 var(--carril-izq)}
@@ -183,7 +183,7 @@ p{margin:0}
 .ancho .hallazgo[data-t="s"]{--ancho:min(24vw,42svh);transform:translateY(-13svh)}
 .ancho .hallazgo[data-t="m"]{--ancho:min(30vw,52svh);transform:translateY(9svh)}
 .ancho .hallazgo[data-t="l"]{--ancho:min(36vw,60svh)}
-.ancho .anio{display:block;font-family:var(--display);font-weight:800;font-size:30svh;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--t) 40%,transparent);margin-right:-9vw;align-self:flex-start;margin-top:12svh;user-select:none}
+.ancho .anio{display:block;font-family:var(--display);font-weight:800;font-size:24svh;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--t) 36%,transparent);margin-right:0;align-self:flex-start;margin-top:12svh;user-select:none}
 .ancho .fin-pista{width:min(24vw,40svh)}
 .desliza{display:none}
 @media (max-width:767px){
@@ -222,6 +222,7 @@ p{margin:0}
 
 /* --- 02 el salto --- */
 #salto .pantalla{display:grid;align-content:center;padding:110px calc(var(--carril-der) + var(--lado)) 80px calc(var(--carril-izq) + var(--lado))}
+#salto{--f:var(--negro);--t:var(--papel)}
 #salto .capa{position:absolute;inset:0;background:var(--negro)}
 #salto .contenido{position:relative;z-index:1;width:100%;color:var(--papel)}
 #salto h2{font-size:clamp(2.7rem,min(8vw,13svh),8.4rem);line-height:.96}
@@ -528,7 +529,7 @@ footer li a:hover{color:var(--papel)}
 </section>
 
 <!-- 02 · EL SALTO -->
-<section id="salto" class="nivel" style="--f:var(--negro);--t:var(--papel)" aria-label="Del laboratorio a producción">
+<section id="salto" class="nivel" aria-label="Del laboratorio a producción">
   <div class="pantalla">
     <div class="capa"></div>
     <div class="contenido">
