@@ -11,7 +11,7 @@ const datosEstructurados = {
   logo: 'https://marzaslab.com/favicon.svg',
   image: 'https://marzaslab.com/assets/og.jpg',
   description: 'Ingeniería de software a medida: CRMs, páginas web, aplicaciones y productos SaaS.',
-  email: 'hola@marzaslabs.com',
+  email: 'hola@marzaslab.com',
   telephone: '+57 312 686 5163',
 };
 
@@ -99,7 +99,7 @@ export default function Inicio() {
           <div className="wrap">
             <span className="etiqueta entra">Desarrollos</span>
             <h2 id="des-t" className="titulo-2 entra">Lo que hemos construido</h2>
-            <p className="intro suave entra">Proyectos reales en producción: sitios que venden, asistentes que responden solos y automatizaciones que trabajan mientras el cliente duerme.</p>
+            <p className="intro suave entra">Proyectos reales para clientes: sitios que venden, asistentes que responden solos, automatizaciones que trabajan mientras el cliente duerme y desarrollos en blockchain.</p>
             <article className="obra">
               <a className="marco" href="https://viafaraboris.com" target="_blank" rel="noopener" aria-label="Ver el sitio del Dr. Boris Viafara"><img src="/assets/boris.jpg" alt="Sitio web del Dr. Boris Viafara" width="1400" height="691" loading="lazy" /></a>
               <div>
@@ -118,13 +118,13 @@ export default function Inicio() {
             </article>
             <article className="obra">
               <div className="marco" aria-hidden="true">
-                <div className="chat"><span className="k">OnlyFans · Automatización</span><b>Responde a tus fans 24/7</b><span className="auto">Automático</span></div>
+                <div className="chat"><span className="k">Creadores de contenido · Automatización</span><b>Responde a tu comunidad 24/7</b><span className="auto">Automático</span></div>
               </div>
               <div>
                 <span className="num">02</span>
                 <span className="vivo">En producción · Automatización</span>
-                <h3>Chatter con IA para OnlyFans</h3>
-                <p className="suave">Agente que responde los mensajes de los suscriptores con el tono del creador, recuerda cada conversación con memoria vectorial y programa envíos masivos de contenido PPV a los fans activos. Trabaja 24/7 sin que nadie escriba una palabra.</p>
+                <h3>Chatter con IA para creadores de contenido</h3>
+                <p className="suave">Agente que responde los mensajes de los suscriptores con el tono del creador, recuerda cada conversación con memoria vectorial y programa envíos de contenido de pago a los suscriptores activos. Trabaja 24/7 sin que nadie escriba una palabra.</p>
                 <ul className="chips">
                   <li>n8n</li>
                   <li>OpenAI</li>
@@ -166,6 +166,24 @@ export default function Inicio() {
                 <a className="btn btn-linea" href="https://martinbodypiercing.com" target="_blank" rel="noopener">Ver sitio en vivo{" "}<svg className="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
               </div>
             </article>
+            <article className="obra">
+              <div className="marco" aria-hidden="true">
+                <div className="chat sol"><span className="k">Solana · Token SPL</span><b>Preventa conectada a Phantom y Solflare</b><span className="auto">Web3</span></div>
+              </div>
+              <div>
+                <span className="num">05</span>
+                <span className="vivo">Entregado · Blockchain</span>
+                <h3>Wazaaa Token — Token en Solana</h3>
+                <p className="suave">Desarrollo completo para un cliente: creamos el{" "}<b>token SPL en Solana</b>, su sitio web y el sistema de preventa, donde los compradores conectan su billetera Phantom o Solflare y compran directamente desde la página.</p>
+                <ul className="chips">
+                  <li>Solana</li>
+                  <li>Token SPL</li>
+                  <li>Web3</li>
+                  <li>Preventa</li>
+                </ul>
+                <span className="privado">Proyecto para cliente</span>
+              </div>
+            </article>
           </div>
         </section>
         <section id="services" className="nivel" style={{ "--f": "var(--gris)", "--t": "var(--negro)" } as CSSProperties} aria-labelledby="serv-t">
@@ -201,6 +219,7 @@ export default function Inicio() {
                     <li>APIs</li>
                     <li>Integraciones</li>
                     <li>ERP</li>
+                    <li>Blockchain</li>
                   </ul>
                 </li>
                 <li className="servicio" data-n="04">
@@ -254,6 +273,8 @@ export default function Inicio() {
                     <li>Python</li>
                     <li>Django</li>
                     <li>GraphQL</li>
+                    <li>Solana</li>
+                    <li>Solidity</li>
                   </ul>
                 </div>
                 <div>
@@ -291,7 +312,7 @@ export default function Inicio() {
               <li className="persona">
                 <div className="mono"><img src="/assets/equipo/cristhian.webp" alt="" width={480} height={480} loading="lazy" /></div>
                 <h3>Cristhian Camilo Arzayus León</h3>
-                <span className="rol">CEO &amp; Scrum Master</span>
+                <span className="rol">Cofundador &amp; CEO</span>
                 <p className="suave">Fundador y líder de Marzas Labs. Dirige al equipo como Scrum Master y manager, y es el primer punto de contacto con cada cliente, asegurando que su visión se traduzca en resultados.</p>
                 <ul className="chips">
                   <li>Liderazgo</li>
@@ -303,7 +324,7 @@ export default function Inicio() {
               <li className="persona">
                 <div className="mono"><img src="/assets/equipo/mario.webp" alt="" width={480} height={480} loading="lazy" /></div>
                 <h3>Mario Alejandro Alzate López</h3>
-                <span className="rol">CEO &amp; Software / Hardware</span>
+                <span className="rol">Cofundador &amp; CTO</span>
                 <p className="suave">Co-fundador con más de 10 años de experiencia en desarrollo de software. Especialista en hardware y robótica —programa Raspberry Pi y todo tipo de robots— y en la creación de automatizaciones y bots.</p>
                 <ul className="chips">
                   <li>Software</li>
@@ -378,7 +399,7 @@ export default function Inicio() {
               <h2 id="con-t">¿Listo para cotizar tu proyecto?</h2>
               <p className="intro suave">Escríbenos por WhatsApp y te enviamos una cotización clara en menos de 24 horas. Cuéntanos qué quieres construir.</p>
               <a className="btn btn-accion" href="https://wa.me/573126865163?text=Hola%20Marzas%20Labs%2C%20quiero%20cotizar%20un%20proyecto." target="_blank" rel="noopener">Cotizar por WhatsApp{" "}<svg className="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-              <p className="alt suave">o al{" "}<a href="https://wa.me/573126865163" target="_blank" rel="noopener">312&nbsp;686&nbsp;5163</a>{" "}·{" "}<a href="mailto:hola@marzaslabs.com">hola@marzaslabs.com</a></p>
+              <p className="alt suave">o al{" "}<a href="https://wa.me/573126865163" target="_blank" rel="noopener">312&nbsp;686&nbsp;5163</a>{" "}·{" "}<a href="mailto:hola@marzaslab.com">hola@marzaslab.com</a></p>
             </div>
           </div>
         </section>
@@ -414,7 +435,7 @@ export default function Inicio() {
               <h4>Contacto</h4>
               <ul>
                 <li><a href="https://wa.me/573126865163" target="_blank" rel="noopener">WhatsApp: 312 686 5163</a></li>
-                <li><a href="mailto:hola@marzaslabs.com">hola@marzaslabs.com</a></li>
+                <li><a href="mailto:hola@marzaslab.com">hola@marzaslab.com</a></li>
                 <li><a href="https://wa.me/573126865163?text=Hola%20Marzas%20Labs%2C%20quiero%20cotizar%20un%20proyecto." target="_blank" rel="noopener">Cotizar proyecto</a></li>
               </ul>
             </div>
