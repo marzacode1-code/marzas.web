@@ -315,28 +315,16 @@ export default function Inicio() {
                 </ul>
               </li>
               <li className="persona">
-                <div className="mono" aria-hidden="true">JJ</div>
-                <h3>Juan Martín Jiménez Sardi</h3>
-                <span className="rol">CTO · Ingeniero Multimedia</span>
-                <p className="suave">Chief Technology Officer de Marzas Labs e ingeniero en multimedia con más de 10 años de experiencia en desarrollo web. Especialista en experiencias web y en la creación de aplicaciones nativas de alto rendimiento.</p>
+                <div className="mono" aria-hidden="true">MS</div>
+                <h3>Mateo Salas</h3>
+                <span className="rol">Marketing &amp; Crecimiento</span>
+                <p className="suave">Se asegura de que lo que construimos llegue a las personas correctas. Diseña la estrategia de marca, contenido y pauta digital de Marzas Labs y de sus clientes, y mide cada campaña para que cada peso invertido se convierta en conversaciones y ventas reales.</p>
                 <ul className="chips">
-                  <li>Desarrollo Web</li>
-                  <li>Apps Nativas</li>
-                  <li>Multimedia</li>
-                  <li>UX/UI</li>
-                </ul>
-              </li>
-              <li className="persona">
-                <div className="mono" aria-hidden="true">JC</div>
-                <h3>Juan David Cano Vásquez</h3>
-                <span className="rol">Desarrollador Fullstack Senior</span>
-                <p className="suave">Desarrollador fullstack senior con más de 10 años de experiencia construyendo aplicaciones de punta a punta —del frontend a la infraestructura—. Domina el ciclo completo del producto y entrega soluciones robustas, escalables y listas para producción.</p>
-                <ul className="chips">
-                  <li>Fullstack</li>
-                  <li>Frontend</li>
-                  <li>Backend</li>
-                  <li>APIs</li>
-                  <li>DevOps</li>
+                  <li>Estrategia de marca</li>
+                  <li>Pauta digital</li>
+                  <li>Contenido</li>
+                  <li>Redes sociales</li>
+                  <li>Analítica</li>
                 </ul>
               </li>
             </ul>
