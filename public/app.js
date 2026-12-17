@@ -140,16 +140,16 @@
   refrescar = () => { clearTimeout(t); t = setTimeout(() => { ScrollTrigger.refresh(); marcar(); }, 120); };
 
   const mm = gsap.matchMedia();
-  mm.add({ mueve: '(prefers-reduced-motion: no-preference)', ancho: '(min-width: 768px)' }, (ctx) => {
-    const { mueve, ancho } = ctx.conditions;
+  mm.add({ mueve: '(prefers-reduced-motion: no-preference)', medio: '(min-width: 1024px)', amplio: '(min-width: 1200px)' }, (ctx) => {
+    const { mueve, medio, amplio } = ctx.conditions;
     if (!mueve) { raiz.classList.remove('anim', 'ancho'); return; }
     raiz.classList.add('anim');
-    raiz.classList.toggle('ancho', ancho);
+    raiz.classList.toggle('ancho', medio);
     const vh = () => innerHeight / 100;
     const limpiar = [];
 
-    /* 00 · fotos del archivo a distintas velocidades (en celular quedan quietas: no tapan los botones) */
-    if (ancho) $$('#top [data-vel]').forEach((el) => gsap.to(el, {
+    /* 00 · fotos del archivo a distintas velocidades (bajo 1200 px van en bandas quietas: no tapan los botones) */
+    if (amplio) $$('#top [data-vel]').forEach((el) => gsap.to(el, {
       y: () => -el.dataset.vel * vh(), ease: 'none',
       scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: 0.4, invalidateOnRefresh: true },
     }));
@@ -158,8 +158,8 @@
       scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: 0.4, invalidateOnRefresh: true },
     });
 
-    /* 01 · recorrido de lado (solo pantallas anchas; en celular se apila) */
-    if (ancho) {
+    /* 01 · recorrido de lado (desde 1024 px; debajo es un carrusel táctil) */
+    if (medio) {
       const sec = $('#viaje');
       const pista = $('#pista');
       const largo = () => pista.scrollWidth - innerWidth;
@@ -207,7 +207,7 @@
     /* 05 · la barra recorre las cinco fases */
     const caja = $('#fases');
     const fases = $$('.fase', caja);
-    const eje = ancho ? 'scaleX' : 'scaleY';
+    const eje = medio ? 'scaleX' : 'scaleY';
     const encender = (p) => fases.forEach((f, i) => f.classList.toggle('on', p >= i / fases.length));
     gsap.fromTo('#fases .barra', { [eje]: 0 }, {
       [eje]: 1, ease: 'none',
@@ -219,7 +219,7 @@
     limpiar.push(() => fases.forEach((f) => f.classList.remove('on')));
 
     /* 06 · fotos que llegan alrededor del título final */
-    if (ancho) $$('#contact [data-vel]').forEach((el) => gsap.fromTo(el, { y: () => el.dataset.vel * vh() }, {
+    if (amplio) $$('#contact [data-vel]').forEach((el) => gsap.fromTo(el, { y: () => el.dataset.vel * vh() }, {
       y: 0, ease: 'none',
       scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'center center', scrub: 0.4, invalidateOnRefresh: true },
     }));
