@@ -111,7 +111,7 @@ export default function Motor() {
     const niveles = $$('main > section.nivel');
     const enlaces = $$('.indicador a');
     const guia = $('.guia')!;
-    const cab = $('.cabecera')!;
+    const indicador = $('.indicador')!;
     const donde = $('#donde');
     let nivelActual = -1;
     let tonoActual = -1;
@@ -139,12 +139,15 @@ export default function Motor() {
         const sec = niveles[k];
         const cs = getComputedStyle(sec);
         const oscuro = sec.id === 'salto';
-        cab.style.setProperty('--hf', oscuro ? '#0B0B0D' : cs.getPropertyValue('--f').trim());
-        cab.style.setProperty('--ht', oscuro ? '#F3F1EC' : cs.getPropertyValue('--t').trim());
+        /* en la raíz: cabecera e indicador comparten el tono */
+        raiz.style.setProperty('--hf', oscuro ? '#0B0B0D' : cs.getPropertyValue('--f').trim());
+        raiz.style.setProperty('--ht', oscuro ? '#F3F1EC' : cs.getPropertyValue('--t').trim());
       }
       const f = i < niveles.length - 1 ? Math.min(1, Math.max(0, (ojo - tops[i]) / (tops[i + 1] - tops[i]))) : 0;
       const paso = enlaces[1].getBoundingClientRect().top - enlaces[0].getBoundingClientRect().top;
       guia.style.transform = `translateY(${(i + f) * paso}px)`;
+      indicador.style.setProperty('--avance', String((i + f) / (niveles.length - 1)));
+      enlaces.forEach((a, j) => a.toggleAttribute('data-hecho', j < i));
       /* número de servicio que acompaña la lista */
       if (num) {
         const banda = innerHeight * 0.45;
