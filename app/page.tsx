@@ -167,11 +167,43 @@ export default function Inicio() {
               </div>
             </article>
             <article className="obra">
+              <a className="marco" href="https://www.nuvapatchco.com" target="_blank" rel="noopener" aria-label="Ver el sitio de Nuva Patch"><img src="/assets/nuva.jpg" alt="Tienda en línea de Nuva Patch" width="1400" height="692" loading="lazy" /></a>
+              <div>
+                <span className="num">05</span>
+                <span className="vivo">En producción · Valle del Cauca</span>
+                <h3>Nuva Patch — Parches transdérmicos de bienestar</h3>
+                <p className="suave">Tienda en línea para una marca de{" "}<b>parches transdérmicos</b>{" "}de bienestar, belleza y longevidad: catálogo por línea de producto, carrito de compras, seguimiento de pedidos, preguntas frecuentes y pedidos por WhatsApp con envíos a toda Colombia.</p>
+                <ul className="chips">
+                  <li>E-commerce</li>
+                  <li>Catálogo</li>
+                  <li>Seguimiento de pedidos</li>
+                  <li>Pedidos WhatsApp</li>
+                </ul>
+                <a className="btn btn-linea" href="https://www.nuvapatchco.com" target="_blank" rel="noopener">Ver sitio en vivo{" "}<svg className="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              </div>
+            </article>
+            <article className="obra">
+              <a className="marco" href="https://www.westcol.website" target="_blank" rel="noopener" aria-label="Ver Territorio W"><img src="/assets/westcol.jpg" alt="Sitio web Territorio W" width="1400" height="692" loading="lazy" /></a>
+              <div>
+                <span className="num">06</span>
+                <span className="vivo">En producción · Fanpage</span>
+                <h3>Territorio W — Fanpage de Westcol</h3>
+                <p className="suave">Sitio{" "}<b>inmersivo</b>{" "}hecho para la comunidad del streamer: intro en video, salón de récords, línea del tiempo por eras, eventos, empresas y la serie W Sound con reproductor de música integrado y dos versiones de color, azul y negra.</p>
+                <ul className="chips">
+                  <li>Experiencia inmersiva</li>
+                  <li>Video intro</li>
+                  <li>Reproductor de música</li>
+                  <li>Storytelling</li>
+                </ul>
+                <a className="btn btn-linea" href="https://www.westcol.website" target="_blank" rel="noopener">Ver sitio en vivo{" "}<svg className="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              </div>
+            </article>
+            <article className="obra">
               <div className="marco" aria-hidden="true">
                 <div className="chat sol"><span className="k">Solana · Token SPL</span><b>Preventa conectada a Phantom y Solflare</b><span className="auto">Web3</span></div>
               </div>
               <div>
-                <span className="num">05</span>
+                <span className="num">07</span>
                 <span className="vivo">Entregado · Blockchain</span>
                 <h3>Wazaaa Token — Token en Solana</h3>
                 <p className="suave">Desarrollo completo para un cliente: creamos el{" "}<b>token SPL en Solana</b>, su sitio web y el sistema de preventa, donde los compradores conectan su billetera Phantom o Solflare y compran directamente desde la página.</p>
