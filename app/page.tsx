@@ -310,7 +310,7 @@ export default function Inicio() {
             <h2 className="titulo-2" style={{ fontSize: "clamp(2rem,4vw,3.4rem)", marginTop: "clamp(80px,12svh,130px)" } as CSSProperties}>Las personas detrás del código</h2>
             <ul className="equipo">
               <li className="persona">
-                <div className="mono"><img src="/assets/equipo/cristhian.webp" alt="" width={480} height={480} loading="lazy" /></div>
+                <div className="mono"><img src="/assets/equipo/cristhian-2.webp" alt="" width={480} height={480} loading="lazy" /></div>
                 <h3>Cristhian Camilo Arzayus León</h3>
                 <span className="rol">Cofundador &amp; CEO</span>
                 <p className="suave">Fundador y líder de Marzas Labs. Dirige al equipo como Scrum Master y manager, y es el primer punto de contacto con cada cliente, asegurando que su visión se traduzca en resultados.</p>
@@ -349,7 +349,7 @@ export default function Inicio() {
                 </ul>
               </li>
               <li className="persona">
-                <div className="mono"><img src="/assets/equipo/mateo.webp" alt="" width={480} height={480} loading="lazy" /></div>
+                <div className="mono"><img src="/assets/equipo/mateo-2.webp" alt="" width={480} height={480} loading="lazy" /></div>
                 <h3>Mateo Salas</h3>
                 <span className="rol">Marketing &amp; Crecimiento</span>
                 <p className="suave">Se asegura de que lo que construimos llegue a las personas correctas. Diseña la estrategia de marca, contenido y pauta digital de Marzas Labs y de sus clientes, y mide cada campaña para que cada peso invertido se convierta en conversaciones y ventas reales.</p>
