@@ -99,7 +99,7 @@ export default function Inicio() {
           <div className="wrap">
             <span className="etiqueta entra">Desarrollos</span>
             <h2 id="des-t" className="titulo-2 entra">Lo que hemos construido</h2>
-            <p className="intro suave entra">Proyectos reales para clientes: sitios que venden, asistentes que responden solos, automatizaciones que trabajan mientras el cliente duerme y desarrollos en blockchain.</p>
+            <p className="intro suave entra">Proyectos reales, para clientes y propios: sitios que venden, asistentes que responden solos, automatizaciones que trabajan mientras el cliente duerme y desarrollos en blockchain.</p>
             <article className="obra">
               <a className="marco" href="https://viafaraboris.com" target="_blank" rel="noopener" aria-label="Ver el sitio del Dr. Boris Viafara"><img src="/assets/boris.jpg" alt="Sitio web del Dr. Boris Viafara" width="1400" height="691" loading="lazy" /></a>
               <div>
@@ -186,9 +186,9 @@ export default function Inicio() {
               <a className="marco" href="https://www.westcol.website" target="_blank" rel="noopener" aria-label="Ver Territorio W"><img src="/assets/westcol.jpg" alt="Sitio web Territorio W" width="1400" height="692" loading="lazy" /></a>
               <div>
                 <span className="num">06</span>
-                <span className="vivo">En producción · Fanpage</span>
+                <span className="vivo">Proyecto propio · Fanpage</span>
                 <h3>Territorio W — Fanpage de Westcol</h3>
-                <p className="suave">Sitio{" "}<b>inmersivo</b>{" "}hecho para la comunidad del streamer: intro en video, salón de récords, línea del tiempo por eras, eventos, empresas y la serie W Sound con reproductor de música integrado y dos versiones de color, azul y negra.</p>
+                <p className="suave">Lo hicimos por gusto, sin cliente de por medio: un sitio{" "}<b>inmersivo</b>{" "}para la comunidad del streamer con intro en video, salón de récords, línea del tiempo por eras, eventos, empresas y la serie W Sound con reproductor de música integrado y dos versiones de color, azul y negra.</p>
                 <ul className="chips">
                   <li>Experiencia inmersiva</li>
                   <li>Video intro</li>
