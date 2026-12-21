@@ -199,11 +199,27 @@ export default function Inicio() {
               </div>
             </article>
             <article className="obra">
+              <a className="marco" href="https://www.leidydianapsicologa.com" target="_blank" rel="noopener" aria-label="Ver el sitio de la psicóloga Leidy Diana Giraldo"><img src="/assets/leidydiana.jpg" alt="Sitio web de la psicóloga Leidy Diana Giraldo" width="1400" height="692" loading="lazy" /></a>
+              <div>
+                <span className="num">07</span>
+                <span className="vivo">En producción · Pereira</span>
+                <h3>Leidy Diana Giraldo — Psicóloga</h3>
+                <p className="suave">Un sitio que se recorre como un camino hacia la calma, construido con{" "}<b>scroll parallax</b>, una de las tendencias más fuertes del diseño web: al bajar, las colinas se mueven por capas y dan profundidad, y el proceso de terapia avanza en horizontal, paso a paso. Todo lleva a una agenda donde el paciente elige servicio, fecha y hora, y envía su solicitud por WhatsApp.</p>
+                <ul className="chips">
+                  <li>Scroll parallax</li>
+                  <li>Storytelling</li>
+                  <li>Agenda de citas</li>
+                  <li>WhatsApp</li>
+                </ul>
+                <a className="btn btn-linea" href="https://www.leidydianapsicologa.com" target="_blank" rel="noopener">Ver sitio en vivo{" "}<svg className="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              </div>
+            </article>
+            <article className="obra">
               <div className="marco" aria-hidden="true">
                 <div className="chat sol"><span className="k">Solana · Token SPL</span><b>Preventa conectada a Phantom y Solflare</b><span className="auto">Web3</span></div>
               </div>
               <div>
-                <span className="num">07</span>
+                <span className="num">08</span>
                 <span className="vivo">Entregado · Blockchain</span>
                 <h3>Wazaaa Token — Token en Solana</h3>
                 <p className="suave">Desarrollo completo para un cliente: creamos el{" "}<b>token SPL en Solana</b>, su sitio web y el sistema de preventa, donde los compradores conectan su billetera Phantom o Solflare y compran directamente desde la página.</p>
