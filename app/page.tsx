@@ -238,7 +238,7 @@ export default function Inicio() {
                 <span className="num">09</span>
                 <span className="vivo">En producción · Cali · Automatización</span>
                 <h3>Dr. Luis Felipe Borda — Ginecología laparoscópica</h3>
-                <p className="suave"><b>Página web para especialistas de la salud</b>: el portafolio profesional del Dr. Borda —ginecólogo laparoscopista—, reserva de citas con pago por Wompi y PayPal, y una agenda{" "}<b>automatizada</b>{" "}que muestra los turnos libres, confirma por correo y recuerda la cita el día antes.</p>
+                <p className="suave"><b>Página web para especialistas de la salud</b>: el portafolio profesional del Dr. Borda —ginecólogo laparoscopista—, reserva de citas con pago por Wompi y PayPal, y un panel de administración donde lleva el calendario de citas y la contabilidad de los pagos. La agenda va{" "}<b>automatizada</b>: muestra los turnos libres, confirma por correo y recuerda la cita el día antes.</p>
                 <ul className="chips">
                   <li>Next.js</li>
                   <li>Wompi &amp; PayPal</li>
@@ -399,6 +399,19 @@ export default function Inicio() {
                   <li>Raspberry Pi</li>
                   <li>Automatización</li>
                   <li>Bots</li>
+                </ul>
+              </li>
+              <li className="persona">
+                <div className="mono"><img src="/assets/equipo/juan-martin.webp" alt="" width={480} height={480} loading="lazy" /></div>
+                <h3>Juan Martín Jiménez Sardi</h3>
+                <span className="rol">Desarrollador Full Stack</span>
+                <p className="suave">Desarrollador full stack con más de 12 años de experiencia construyendo productos de punta a punta. Su especialidad son las aplicaciones nativas de alto rendimiento y el desarrollo de apps, del primer prototipo a la tienda.</p>
+                <ul className="chips">
+                  <li>Full Stack</li>
+                  <li>Apps Nativas</li>
+                  <li>Desarrollo móvil</li>
+                  <li>Multimedia</li>
+                  <li>UX/UI</li>
                 </ul>
               </li>
               <li className="persona">
