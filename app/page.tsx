@@ -238,7 +238,7 @@ export default function Inicio() {
                 <span className="num">09</span>
                 <span className="vivo">En producción · Cali · Automatización</span>
                 <h3>Dr. Luis Felipe Borda — Ginecología laparoscópica</h3>
-                <p className="suave">Sitio del ginecólogo laparoscopista con{" "}<b>reserva de citas en línea</b>: el paciente paga con Wompi o PayPal, elige su horario entre los turnos libres y el doctor confirma desde su panel. Lo demás es{" "}<b>automático</b>: el webhook marca el pago, los correos de confirmación salen solos y un cron envía el recordatorio la víspera de la cita.</p>
+                <p className="suave"><b>Página web para especialistas de la salud</b>: el portafolio profesional del Dr. Borda —ginecólogo laparoscopista—, reserva de citas con pago por Wompi y PayPal, y una agenda{" "}<b>automatizada</b>{" "}que muestra los turnos libres, confirma por correo y recuerda la cita el día antes.</p>
                 <ul className="chips">
                   <li>Next.js</li>
                   <li>Wompi &amp; PayPal</li>
