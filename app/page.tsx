@@ -232,6 +232,24 @@ export default function Inicio() {
                 <span className="privado">Proyecto para cliente</span>
               </div>
             </article>
+            <article className="obra">
+              <a className="marco" href="https://drfelipeborda.com" target="_blank" rel="noopener" aria-label="Ver el sitio del Dr. Luis Felipe Borda"><img src="/assets/borda.jpg" alt="Sitio web del Dr. Luis Felipe Borda" width="1400" height="692" loading="lazy" /></a>
+              <div>
+                <span className="num">09</span>
+                <span className="vivo">En producción · Cali · Automatización</span>
+                <h3>Dr. Luis Felipe Borda — Ginecología laparoscópica</h3>
+                <p className="suave">Sitio del ginecólogo laparoscopista con{" "}<b>reserva de citas en línea</b>: el paciente abona su valoración con Wompi —tarjeta, PSE, Nequi— o PayPal, elige su horario entre los turnos realmente libres y el doctor confirma desde un panel con login, calendario y exportación a Excel. El resto corre en{" "}<b>automático</b>: un webhook firmado de Wompi marca cada pago apenas se aprueba, los correos salen solos —confirmación al paciente, aviso al doctor y el enlace de Google Meet para las citas virtuales— y un cron diario envía el recordatorio la víspera de cada cita. Todo el sitio es bilingüe español / inglés.</p>
+                <ul className="chips">
+                  <li>Next.js</li>
+                  <li>Wompi &amp; PayPal</li>
+                  <li>Automatización</li>
+                  <li>Correos &amp; recordatorios</li>
+                  <li>Supabase</li>
+                  <li>Panel admin</li>
+                </ul>
+                <a className="btn btn-linea" href="https://drfelipeborda.com" target="_blank" rel="noopener">Ver sitio en vivo{" "}<svg className="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+              </div>
+            </article>
           </div>
         </section>
         <section id="services" className="nivel" style={{ "--f": "var(--gris)", "--t": "var(--negro)" } as CSSProperties} aria-labelledby="serv-t">
