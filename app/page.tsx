@@ -415,12 +415,12 @@ export default function Inicio() {
                 </ul>
               </li>
               <li className="persona">
-                <div className="mono"><img src="/assets/equipo/tamayo-2.webp" alt="" width={480} height={480} loading="lazy" /></div>
-                <h3>Christian Tamayo</h3>
-                <span className="rol">Director Creativo</span>
-                <p className="suave">Define cómo se ve y cómo se siente cada proyecto de Marzas Labs. Dirige la identidad visual, la dirección de arte y la experiencia de cada sitio y producto, para que lo que construimos no solo funcione: que se recuerde.</p>
+                <div className="mono"><img src="/assets/equipo/mateo-3.webp" alt="" width={480} height={480} loading="lazy" /></div>
+                <h3>Mateo Salas</h3>
+                <span className="rol">Marketing &amp; Crecimiento</span>
+                <p className="suave">Se asegura de que lo que construimos llegue a las personas correctas. Diseña la estrategia de marca, contenido y pauta digital de Marzas Labs y de sus clientes, y mide cada campaña para que cada peso invertido se convierta en conversaciones y ventas reales.</p>
                 <ul className="chips">
-                  <li>Dirección de arte</li>
+                  <li>Estrategia de marca</li>
                   <li>Identidad visual</li>
                   <li>Branding</li>
                   <li>UX/UI</li>
@@ -428,12 +428,12 @@ export default function Inicio() {
                 </ul>
               </li>
               <li className="persona">
-                <div className="mono"><img src="/assets/equipo/mateo-3.webp" alt="" width={480} height={480} loading="lazy" /></div>
-                <h3>Mateo Salas</h3>
-                <span className="rol">Marketing &amp; Crecimiento</span>
-                <p className="suave">Se asegura de que lo que construimos llegue a las personas correctas. Diseña la estrategia de marca, contenido y pauta digital de Marzas Labs y de sus clientes, y mide cada campaña para que cada peso invertido se convierta en conversaciones y ventas reales.</p>
+                <div className="mono"><img src="/assets/equipo/tamayo-2.webp" alt="" width={480} height={480} loading="lazy" /></div>
+                <h3>Christian Tamayo</h3>
+                <span className="rol">Director Creativo</span>
+                <p className="suave">Define cómo se ve y cómo se siente cada proyecto de Marzas Labs. Dirige la identidad visual, la dirección de arte y la experiencia de cada sitio y producto, para que lo que construimos no solo funcione: que se recuerde.</p>
                 <ul className="chips">
-                  <li>Estrategia de marca</li>
+                  <li>Dirección de arte</li>
                   <li>Pauta digital</li>
                   <li>Contenido</li>
                   <li>Redes sociales</li>
